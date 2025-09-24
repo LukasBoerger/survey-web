@@ -1,12 +1,27 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ApiService } from './core/api.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  standalone: true,
+  imports: [CommonModule],
+  template: `
+    <main class="container">
+      <h1>Survey MVP</h1>
+      <button (click)="ping()">Ping Backend</button>
+      <pre *ngIf="resp as r">{{ r | json }}</pre>
+    </main>
+  `,
+  styleUrl: './app.scss',
 })
 export class App {
-  protected readonly title = signal('survey-web');
+  resp: unknown;
+  constructor(private api: ApiService) {}
+  ping() {
+    this.api.health().subscribe({
+      next: (r) => (this.resp = r),
+      error: (e) => (this.resp = e?.message ?? 'error'),
+    });
+  }
 }

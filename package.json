@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:survey-web": "node dist/survey-web/server/server.mjs"
+    "serve:ssr:survey-web": "node dist/survey-web/server/server.mjs",
+    "start:ssr": "ng serve-ssr"
   },
   "prettier": {
     "printWidth": 100,
